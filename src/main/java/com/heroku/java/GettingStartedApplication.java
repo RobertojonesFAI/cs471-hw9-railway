@@ -37,7 +37,7 @@ public class GettingStartedApplication {
         System.out.println("Print statement inside GettingStartedApplication.database - Roberto Jones");
         try (Connection connection = dataSource.getConnection()) {
             final var statement = connection.createStatement();
-            statement.executeUpdate("CREATE TABLE IF NOT EXISTS table_timestamp_and_random_string (tick timestamp, random_string varchar(30))");
+            statement.executeUpdate("CREATE TABLE IF NOT EXISTS table_timestamp_and_random_string (tick timestamp, random_string varchar(50))");
             statement.executeUpdate("INSERT INTO table_timestamp_and_random_string VALUES (now(), '" + getRandomString() + "')");
 
             final var resultSet = statement.executeQuery("SELECT tick, random_string FROM table_timestamp_and_random_string ORDER BY tick DESC");
@@ -59,18 +59,18 @@ public class GettingStartedApplication {
     @PostMapping("/dbinput")
     public String dbInputSubmit(@RequestParam("userInput") String userInput) throws SQLException {
         String value = userInput == null ? "" : userInput.trim();
-        if (value.length() > 30) {
-            value = value.substring(0, 30);
+        if (value.length() > 50) {
+            value = value.substring(0, 50);
         }
         try (Connection connection = dataSource.getConnection()) {
             final var statement = connection.createStatement();
-            statement.executeUpdate("CREATE TABLE IF NOT EXISTS table_timestamp_and_random_string (tick timestamp, random_string varchar(30))");
+            statement.executeUpdate("CREATE TABLE IF NOT EXISTS table_timestamp_and_random_string (tick timestamp, random_string varchar(50))");
             try (PreparedStatement ps = connection.prepareStatement("INSERT INTO table_timestamp_and_random_string VALUES (now(), ?)")) {
                 ps.setString(1, value);
                 ps.executeUpdate();
             }
         }
-        return "redirect:/db";
+        return "redirect:/database";
     }
 
     private String getRandomString() {
